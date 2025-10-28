@@ -2,6 +2,13 @@ package org.lovelyzoo;
 
 import java.util.*;
 
+// 146. LRU Cache
+// N.B. this solution fails the timed check. This is likely due to the removeFirstOccurrence call within track
+
+// The generally accepted solution is to implement cache entries as linked list members. When an individual entry is put
+// in the cache, the last entry in the list is removed and then the new entry is added to the beginning of the linked
+// list. Additionally, cache entries are stored in a hashmap. This hashmap is consulted to get the cache entry. Upon
+// obtaining a cache entry, it is promoted to the beginning of the linked list.
 class LRUCache {
 
     Deque<Integer> lruTracker;
