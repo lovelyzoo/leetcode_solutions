@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * 55. Jump Game
+ */
 public class JumpGame {
     public boolean canJump(int[] nums) {
         //List<Integer> numsList = Arrays.stream(nums).boxed().collect(Collectors.toUnmodifiableList());
