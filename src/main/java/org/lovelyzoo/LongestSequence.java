@@ -14,31 +14,23 @@ public class LongestSequence {
             if (currentSequenceLength == null) {
                 sequenceLengths.put(num, 1);
 
-                Integer previousValueSequenceLength = sequenceLengths.get(num - 1);
-                Integer nextValueSequenceLength = sequenceLengths.get(num + 1);
+                Integer previousValueSequenceLength = sequenceLengths.getOrDefault(num -1, 0);
+                Integer nextValueSequenceLength = sequenceLengths.getOrDefault(num + 1, 0);
 
-                int sequenceBegin = num;
-                int sequenceEnd = num;
-                int sequenceLength = 1;
-
-                if (previousValueSequenceLength != null) {
-                    sequenceBegin = num - previousValueSequenceLength;
-                    sequenceLength += previousValueSequenceLength;
-                }
-
-                if (nextValueSequenceLength != null) {
-                    sequenceEnd = num + nextValueSequenceLength;
-                    sequenceLength += nextValueSequenceLength;
-                }
+                int sequenceBegin = num - previousValueSequenceLength;
+                int sequenceEnd = num + nextValueSequenceLength;
+                int sequenceLength = 1 + previousValueSequenceLength + nextValueSequenceLength;
 
                 sequenceLengths.put(sequenceBegin, sequenceLength);
-                sequenceLengths.put(sequenceEnd, sequenceLength);
 
+                if (sequenceBegin != sequenceEnd) {
+                    sequenceLengths.put(sequenceEnd, sequenceLength);
+                }
+
+                if (sequenceLength > result) {
+                    result = sequenceLength;
+                }
             }
-        }
-
-        for (Integer sequenceLength : sequenceLengths.values()) {
-            result = Math.max(sequenceLength, result);
         }
 
         return result;
