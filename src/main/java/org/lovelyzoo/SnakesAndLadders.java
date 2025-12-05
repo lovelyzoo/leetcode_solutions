@@ -28,7 +28,7 @@ public class SnakesAndLadders {
 
     private void addPosition(Integer position, Integer currentMovesSoFar) {
         if (position >= 0 && position <= boardSize && movesSoFar.getOrDefault(position, Integer.MAX_VALUE) > currentMovesSoFar) {
-            BFS.push(position);
+            BFS.add(position);
             movesSoFar.put(position, currentMovesSoFar);
         }
     }
@@ -43,7 +43,7 @@ public class SnakesAndLadders {
         addPosition(1, 0);
 
         while (BFS.size() > 0) {
-            Integer current = BFS.pop();
+            Integer current = BFS.poll();
             Integer currentMovesSoFar = movesSoFar.get(current);
 
             if (current == boardSize && boustrophedonLookup(board, current) < 0) {

@@ -32,7 +32,7 @@ public class MinimumGeneticMutation {
     }
 
     private void addGeneToSearch(String gene, Integer steps) {
-        BFS.push(gene);
+        BFS.add(gene);
         discovered.put(gene, steps);
     }
 
@@ -44,7 +44,7 @@ public class MinimumGeneticMutation {
         addGeneToSearch(startGene, 0);
 
         while(BFS.size() > 0) {
-            String currentGene = BFS.pop();
+            String currentGene = BFS.poll();
             Integer steps = discovered.get(currentGene);
             if (currentGene.equals(endGene)) {
                 returnValue = Math.min(steps, returnValue);
