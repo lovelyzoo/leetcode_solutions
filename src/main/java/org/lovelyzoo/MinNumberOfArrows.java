@@ -2,6 +2,7 @@ package org.lovelyzoo;
 
 import java.util.Arrays;
 
+// 452. Minimum Number of Arrows to Burst Balloons
 public class MinNumberOfArrows {
     public int findMinArrowShots(int[][] points) {
         Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1]) );

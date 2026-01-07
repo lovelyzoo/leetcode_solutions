@@ -15,4 +15,21 @@ class MinNumberOfArrowsTest {
         assertEquals(2, minNumberOfArrows.findMinArrowShots(points));
     }
 
+    @DisplayName("Example 2")
+    @Test
+    public void testExample2() {
+        int[][] points =
+                {{1,2},{3,4},{5,6},{7,8}};
+        MinNumberOfArrows minNumberOfArrows = new MinNumberOfArrows();
+        assertEquals(4, minNumberOfArrows.findMinArrowShots(points));
+    }
+
+    @DisplayName("Example 3")
+    @Test
+    public void testExample3() {
+        int[][] points = {{1,2},{2,3},{3,4},{4,5}};
+        MinNumberOfArrows minNumberOfArrows = new MinNumberOfArrows();
+        assertEquals(2, minNumberOfArrows.findMinArrowShots(points));
+    }
+
 }

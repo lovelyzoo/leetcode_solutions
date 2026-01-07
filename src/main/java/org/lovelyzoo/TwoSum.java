@@ -1,7 +1,6 @@
 package org.lovelyzoo;
 
-import java.lang.reflect.Array;
-
+// 1. Two Sum
 public class TwoSum {
     int[] twoSum(int[] nums, int target) {
         int[] returnValue = new int[2];
